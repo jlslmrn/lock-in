@@ -1,36 +1,31 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# LOCK IN
 
-## Getting Started
+LOCK IN is a personal tracker for learning AI engineering and looking for work. Its seven-phase roadmap runs from Python fundamentals through portfolio projects and the job search. BRO, the bull mascot, reacts to progress and missed days.
 
-First, run the development server:
+## Using the app
+
+- **Home** shows your current phase. Enroll in a track, then tap **Worked on this today** when you've put in time. **Finish track** unlocks after that day's check-in. Check-ins follow Manila time.
+- **Progress** shows your weekly activity and a monthly calendar from December 2026 through February 2027. Green marks a check-in or a completed roadmap milestone. After your first active day, missed days turn red at midnight in Manila. The bottle fills as you move through the phases.
+- **Roadmap** shows what's ahead and which phases you've completed or skipped. In **Settings** you can undo your last action or reset your progress.
+
+## Run locally
+
+Use Node.js 24 and npm.
 
 ```bash
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000). To test offline use locally, run the production build so the service worker can register.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run build
+npm start
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Install on iPhone
 
-## Learn More
+Open the production site over HTTPS in Safari. Tap **Share**, then **Add to Home Screen**. Launch LOCK IN from its new icon once while online. After the app caches its files, you can reopen it and log work offline.
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Progress is saved in `localStorage` and stays with the browser or installed app where you logged it. Safari and the Home Screen app keep separate saves. [WebKit storage guidance](https://webkit.org/blog/14787/webkit-features-in-safari-17-2/)
